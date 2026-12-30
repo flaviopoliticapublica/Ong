@@ -112,8 +112,27 @@ def run(conn):
     path = f"{cluster_id}/teste-{uuid.uuid4()}.png"
     # Só o registro do objeto; nenhum arquivo é enviado ao Storage.
     cur.execute(
-        "insert into storage.objects (bucket_id, name) values ('evidences-audit', %s)", (path,)
+        "insert into storage.objects (bucket_id, name, owner_id) values ('evidences-audit', %s, %s)",
+        (path, user_id),
     )
+    for label, owner, age in (
+        ("enviada por outra pessoa", str(uuid.uuid4()), "0 hours"),
+        ("anterior à última detecção", user_id, "1 hour"),
+    ):
+        other = f"{cluster_id}/teste-{uuid.uuid4()}.png"
+        cur.execute(
+            "insert into storage.objects (bucket_id, name, owner_id, created_at)"
+            " values ('evidences-audit', %s, %s, now() - %s::interval)",
+            (other, owner, age),
+        )
+        try:
+            with conn.transaction():
+                resolve(cur, cluster_id, -10, other)
+        except psycopg.errors.RaiseException:
+            check(True, f"recusa foto {label}")
+        else:
+            raise AssertionError(f"aceitou foto {label}")
+        set_role(cur, None)
 
     try:
         with conn.transaction():  # savepoint: o erro esperado não aborta o teste

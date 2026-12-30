@@ -12,7 +12,7 @@ export function explainError(error: unknown): string {
     return `Sem permissão: seu papel não permite esta ação, ou o registro é imutável. (42501: ${message})`;
   }
   if (e.code === 'P0001') {
-    return `Encerramento recusado: falta a foto de evidência ou ela está a mais de 30 m do buraco. (P0001: ${message})`;
+    return `Encerramento recusado: ${message}. (P0001)`;
   }
   if (e.statusCode === '403' || /row-level security/i.test(message)) {
     return `Sem permissão para enviar ou ler este arquivo. (${message})`;
