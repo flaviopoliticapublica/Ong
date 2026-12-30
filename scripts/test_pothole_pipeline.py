@@ -118,12 +118,12 @@ def run(conn):
     try:
         with conn.transaction():  # savepoint: o erro esperado não aborta o teste
             resolve(cur, cluster_id, -45, path)
-    except psycopg.errors.CheckViolation as error:
+    except psycopg.errors.RaiseException as error:
         check("máximo 30 m" in str(error), "recusa foto a mais de 30 m")
     else:
         raise AssertionError("encerrou um cluster com foto a mais de 30 m")
     set_role(cur, None)
-    check(cluster_row(cur, cluster_id)[1] == "open", "cluster continua aberto")
+    check(cluster_row(cur, cluster_id)[1] == "detected", "cluster continua aberto")
 
     resolved = resolve(cur, cluster_id, -10, path)
     check(resolved["status"] == "resolved", "conclui com foto dentro de 30 m")
