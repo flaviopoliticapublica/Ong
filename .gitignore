@@ -1,2 +1,18 @@
-conecta.db*
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+
+# Dependências e builds
 node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
+
+# Supabase local
+supabase/.temp/
+
+# Banco local do Conecta ODS
+conecta.db*
