@@ -45,7 +45,7 @@ export default function ClusterMap({ clusters, selected, onSelect }: Props) {
   }, [clusters, selected, onSelect]);
 
   useEffect(() => {
-    if (selected) map.current?.setView([selected.lat, selected.lon], 18);
+    if (selected) map.current?.setView([selected.lat, selected.lon], 18, { animate: false });
   }, [selected]);
 
   // "isolate" mantém os z-index do Leaflet abaixo do modal.
