@@ -133,7 +133,7 @@ begin
       from public.pothole_detections d where d.client_event_id = p_client_event_id;
     if found then
       return jsonb_build_object('cluster_id', v_cluster, 'detection_id', v_detection,
-                                'deduplicated', true, 'replayed', true);
+                                'merged_into_existing', true, 'replayed', true);
     end if;
   end if;
 
@@ -177,7 +177,7 @@ begin
   v_score := public.recalculate_pothole_priority(v_cluster);
 
   return jsonb_build_object('cluster_id', v_cluster, 'detection_id', v_detection,
-                            'deduplicated', v_dedup, 'replayed', false, 'priority_score', v_score);
+                            'merged_into_existing', v_dedup, 'replayed', false, 'priority_score', v_score);
 end;
 $$;
 
