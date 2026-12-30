@@ -1,0 +1,11 @@
+project_id = "buracos-guaianases"
+
+[db]
+major_version = 17
+
+[auth]
+enable_signup = false
+
+# A frota autentica com FLEET_INGEST_TOKEN, não com JWT.
+[functions.ingest-detection]
+verify_jwt = false
